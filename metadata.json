@@ -1,0 +1,6 @@
+{
+  "name": "SIMPAJAK REVITALISASI SDN 1 MEDAS",
+  "description": "Sistem Administrasi Belanja, Pajak, Kwitansi, dan Dokumentasi Keuangan Revitalisasi SDN 1 Medas Tahun Anggaran 2026",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

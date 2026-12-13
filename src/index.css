@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* =========================================================================
+   PENGATURAN CETAK DOKUMEN RESMI (A4 STANDAR SPJ PEMERINTAH & PDF IDENTIK)
+   ========================================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  @page landscape-doc {
+    size: A4 landscape;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 1. Global Reset: Remove all flex, 100vh, overflows, and margins from html, body, #root */
+  html,
+  body,
+  #root,
+  #app-root,
+  div[id="app-root"],
+  .min-h-screen {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    float: none !important;
+  }
+
+  /* 2. Sembunyikan seluruh elemen navigasi, sidebar, header, footer, toast & tombol */
+  header,
+  aside,
+  nav,
+  footer,
+  button,
+  .print\:hidden,
+  .hidden-on-print,
+  [data-print-hidden="true"] {
+    display: none !important;
+  }
+
+  /* 3. Ketika PrintCenterModal aktif, sembunyikan seluruh layout aplikasi utama agar tidak ada halaman kosong */
+  [data-print-center-open="true"] .app-main-layout,
+  [data-print-center-open="true"] .lg\:pl-72,
+  [data-print-center-open="true"] main {
+    display: none !important;
+  }
+
+  /* 4. Reset layout wrappers ketika cetak langsung dari halaman modul (BKU, Kwitansi, Laporan) */
+  .app-main-layout,
+  .lg\:pl-72,
+  div[class*="lg:pl-72"],
+  main {
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* 5. Reset semua container overflow dan grid agar melebar 100% di kertas A4 */
+  div[class*="overflow"],
+  .overflow-x-auto,
+  .overflow-y-auto {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .grid:not(.print-signature-block):not(.print-signature-grid):not(.print-signature-table):not(.print\:hidden):not([class*="print:hidden"]):not(.hidden-on-print):not(.no-print):not([data-print-hidden="true"]),
+  div[class*="grid-cols"]:not(.print-signature-block):not(.print-signature-grid):not(.print-signature-table):not(.print\:hidden):not([class*="print:hidden"]):not(.hidden-on-print):not(.no-print):not([data-print-hidden="true"]) {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .lg\:col-span-8,
+  .lg\:col-span-12,
+  div[class*="col-span"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 6. Kontainer Modal Pusat Cetak Dokumen */
+  #print-center-modal,
+  .print-modal-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    inset: auto !important;
+    backdrop-filter: none !important;
+  }
+
+  /* 7. Kartu Dokumen Cetak Resmi (Kwitansi, BAST, SHP, BKU, Bank, Kas, Pajak, Laporan) */
+  .printable-canvas-root,
+  .kwitansi-print-card,
+  .bast-page-card,
+  .shp-page-card,
+  .print-page-sheet {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* 8. Pastikan border tabel tercetak tegas */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  table th,
+  table td {
+    border-color: #333333 !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* 9. Pemutus halaman & tanda tangan */
+  .print-page-break {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-page-break:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* 9. Tanda Tangan Resmi Rata ke Samping (Side-by-side Horizontal, Never Stack Ke Bawah) */
+  .print-signature-block {
+    display: block !important;
+    width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-signature-grid,
+  .print-signature-block.grid {
+    display: grid !important;
+    width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-signature-grid.grid-cols-2,
+  .print-signature-block.grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .print-signature-grid.grid-cols-3,
+  .print-signature-grid.sm\:grid-cols-3,
+  .print-signature-block.grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .print-signature-grid.grid-cols-4,
+  .print-signature-block.grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  .print-signature-grid > div,
+  .print-signature-block.grid > div {
+    width: auto !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    float: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .print-signature-grid > div.flex,
+  .print-signature-block.grid > div.flex {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  table.print-signature-table {
+    display: table !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    border: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-top: 1.5rem !important;
+  }
+
+  table.print-signature-table,
+  table.print-signature-table tr,
+  table.print-signature-table td,
+  table.print-signature-table th {
+    border: none !important;
+    border-color: transparent !important;
+    background: transparent !important;
+  }
+
+  /* 10. Kop Surat Dinas Garis Tebal-Tipis */
+  .kop-surat-border {
+    border-bottom: 3px double #000000 !important;
+  }
+
+  /* Kotak Materai Resmi */
+  .materai-box {
+    border: 1px dashed #666666 !important;
+    color: #666666 !important;
+  }
+
+  /* 11. ATURAN MUTLAK SEMBUNYIKAN (Absolute Final Override di Akhir Media Print) */
+  header,
+  aside,
+  nav,
+  footer,
+  button,
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .print\:hidden,
+  [class*="print:hidden"],
+  .hidden-on-print,
+  .no-print,
+  [data-print-hidden="true"],
+  .print\:hidden *,
+  [class*="print:hidden"] *,
+  .hidden-on-print *,
+  .no-print *,
+  [data-print-hidden="true"] * {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}
+
